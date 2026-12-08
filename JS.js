@@ -475,6 +475,8 @@ function showNotice(notice) {
       setText('title', notice.level + '%');
       const fill = el('volFill');
       if (fill) fill.style.width = notice.level + '%';
+      // "35%" always fits: drop the long title's marquee
+      scheduleMarquee();
     } else if (notice.song) {
       renderInfo(notice.song);
     }
