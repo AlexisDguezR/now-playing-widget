@@ -425,6 +425,12 @@ function showNowPlaying(isMod) {
   if (!current) return;
   if (!isMod && Date.now() - lastNowCmd < nowCooldown) return;
   lastNowCmd = Date.now();
+  // Showing the next song ("!next" or the end-of-song preview):
+  // go back to the one playing now
+  if (previewing && !noticeActive) {
+    clearTimeout(nextTimer);
+    swap(() => endPreview(true));
+  }
   stayVisible(showSeconds);
 }
 
