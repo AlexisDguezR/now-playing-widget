@@ -29,7 +29,7 @@ Hecho por [t1mk1ll3r4ll](https://twitch.tv/t1mk1ll3r4ll).
 
 No necesitas iniciar sesión en ninguna página externa. Funciona con cualquier canal (Twitch, YouTube o Kick).
 
-**1. Descarga los archivos.** En la página del repositorio en GitHub, haz clic en **Code → Download ZIP** y descomprímelo. Solo necesitas cuatro archivos: `HTML.html`, `CSS.css`, `JS.js` y `FIELDS.json`.
+**1. Descarga los archivos.** En la [página del repositorio en GitHub](https://github.com/AlexisDguezR/now-playing-widget), haz clic en **Code → Download ZIP** y descomprímelo. Solo necesitas cuatro archivos: `HTML.html`, `CSS.css`, `JS.js` y `FIELDS.json`.
 
 **2. Abre tu overlay.** En el dashboard de StreamElements, entra a **Streaming tools → Overlays**. Abre el overlay donde lo quieres con **Edit**, o crea uno nuevo de 1920 × 1080.
 
@@ -170,7 +170,7 @@ Made by [t1mk1ll3r4ll](https://twitch.tv/t1mk1ll3r4ll).
 
 You don't need to sign in to any outside site. Works with any channel (Twitch, YouTube or Kick).
 
-**1. Download the files.** On the repository's GitHub page, click **Code → Download ZIP** and unzip it. You only need four files: `HTML.html`, `CSS.css`, `JS.js` and `FIELDS.json`.
+**1. Download the files.** On the [repository's GitHub page](https://github.com/AlexisDguezR/now-playing-widget), click **Code → Download ZIP** and unzip it. You only need four files: `HTML.html`, `CSS.css`, `JS.js` and `FIELDS.json`.
 
 **2. Open your overlay.** In the StreamElements dashboard, go to **Streaming tools → Overlays**. Open the overlay you want with **Edit**, or create a new 1920 × 1080 one.
 
