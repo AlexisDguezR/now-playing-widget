@@ -1,0 +1,606 @@
+{
+  "layout": {
+    "type": "dropdown",
+    "label": "Layout",
+    "value": "card",
+    "options": {
+      "card": "Card",
+      "compact": "Compact bar",
+      "vertical": "Album cover",
+      "vinyl": "Vinyl",
+      "sleeve": "Sleeve + vinyl",
+      "neon": "Neon sign",
+      "neonhang": "Neon sign (hanging)",
+      "cassette": "Cassette",
+      "lcd": "LCD screen",
+      "ticker": "Ticker (one line)",
+      "vhs": "VHS",
+      "terminal": "Terminal",
+      "arcade": "Pixel arcade",
+      "synthwave": "Synthwave",
+      "glass": "Frosted glass"
+    },
+    "group": "Layout"
+  },
+  "width": {
+    "type": "slider",
+    "label": "Width",
+    "value": 460,
+    "min": 250,
+    "max": 900,
+    "step": 10,
+    "group": "Layout"
+  },
+  "titleSize": {
+    "type": "slider",
+    "label": "Title size",
+    "value": 18,
+    "min": 12,
+    "max": 40,
+    "step": 1,
+    "group": "Layout"
+  },
+  "radius": {
+    "type": "slider",
+    "label": "Corner roundness",
+    "value": 14,
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "group": "Layout"
+  },
+  "fontName": {
+    "type": "googleFont",
+    "label": "Font",
+    "value": "Montserrat",
+    "group": "Layout"
+  },
+  "customFont": {
+    "type": "text",
+    "label": "Other Google Font (type its name, overrides Font)",
+    "value": "",
+    "group": "Layout"
+  },
+  "shadow": {
+    "type": "checkbox",
+    "label": "Drop shadow",
+    "value": true,
+    "group": "Layout"
+  },
+  "artShape": {
+    "type": "dropdown",
+    "label": "Art shape",
+    "value": "rounded",
+    "options": {
+      "square": "Square",
+      "rounded": "Rounded",
+      "circle": "Circle"
+    },
+    "group": "Art"
+  },
+  "artSource": {
+    "type": "dropdown",
+    "label": "Cover art source",
+    "value": "youtube",
+    "options": {
+      "youtube": "YouTube thumbnail (HD when available)",
+      "itunes": "Album art from iTunes when found"
+    },
+    "group": "Art"
+  },
+  "artZoom": {
+    "type": "slider",
+    "label": "Art zoom (crop more)",
+    "value": 1,
+    "min": 1,
+    "max": 2,
+    "step": 0.05,
+    "group": "Art"
+  },
+  "marquee": {
+    "type": "dropdown",
+    "label": "Long text",
+    "value": "auto",
+    "options": {
+      "auto": "Scroll if it doesn't fit",
+      "off": "Cut with \u2026"
+    },
+    "group": "Text"
+  },
+  "marqueeSpeed": {
+    "type": "slider",
+    "label": "Scroll speed",
+    "value": 40,
+    "min": 15,
+    "max": 120,
+    "step": 5,
+    "group": "Text"
+  },
+  "labelText": {
+    "type": "text",
+    "label": "Label text (Neon, Hanging neon, LCD, Ticker, VHS, Terminal, Arcade)",
+    "value": "NOW PLAYING",
+    "group": "Text"
+  },
+  "nextLabelText": {
+    "type": "text",
+    "label": "Label for the next song pop-up",
+    "value": "PLAYING NEXT",
+    "group": "Text"
+  },
+  "reqText": {
+    "type": "text",
+    "label": "Text before who requested it",
+    "value": "Requested by",
+    "group": "Text"
+  },
+  "nextText": {
+    "type": "text",
+    "label": "Text before the next song",
+    "value": "Up next:",
+    "group": "Text"
+  },
+  "bgColor": {
+    "type": "colorpicker",
+    "label": "Background (layouts with their own look ignore it)",
+    "value": "rgba(15, 15, 20, 0.85)",
+    "group": "Colors"
+  },
+  "textColor": {
+    "type": "colorpicker",
+    "label": "Title color",
+    "value": "#FFFFFF",
+    "group": "Colors"
+  },
+  "subColor": {
+    "type": "colorpicker",
+    "label": "Artist / time color",
+    "value": "rgba(255, 255, 255, 0.7)",
+    "group": "Colors"
+  },
+  "accent": {
+    "type": "colorpicker",
+    "label": "Progress bar",
+    "value": "#9146FF",
+    "group": "Colors"
+  },
+  "barBg": {
+    "type": "colorpicker",
+    "label": "Progress bar (empty part)",
+    "value": "rgba(255, 255, 255, 0.2)",
+    "group": "Colors"
+  },
+  "showArt": {
+    "type": "checkbox",
+    "label": "Show art",
+    "value": true,
+    "group": "Show / hide"
+  },
+  "showArtist": {
+    "type": "checkbox",
+    "label": "Show artist",
+    "value": true,
+    "group": "Show / hide"
+  },
+  "showRequester": {
+    "type": "checkbox",
+    "label": "Show who requested it",
+    "value": true,
+    "group": "Show / hide"
+  },
+  "showBar": {
+    "type": "checkbox",
+    "label": "Show progress bar",
+    "value": true,
+    "group": "Show / hide"
+  },
+  "showTime": {
+    "type": "checkbox",
+    "label": "Show time",
+    "value": true,
+    "group": "Show / hide"
+  },
+  "showLabel": {
+    "type": "checkbox",
+    "label": "Show label (Neon, Hanging neon, LCD, Ticker, VHS, Terminal, Arcade)",
+    "value": true,
+    "group": "Show / hide"
+  },
+  "showEq": {
+    "type": "checkbox",
+    "label": "Show equalizer (Neon, LCD, Arcade)",
+    "value": true,
+    "group": "Show / hide"
+  },
+  "showNext": {
+    "type": "checkbox",
+    "label": "Show next song in the queue",
+    "value": false,
+    "group": "Show / hide"
+  },
+  "timeFormat": {
+    "type": "dropdown",
+    "label": "Time format",
+    "value": "remaining",
+    "options": {
+      "remaining": "Remaining (-3:20)",
+      "elapsed": "Elapsed (1:12 / 4:32)",
+      "both": "Both"
+    },
+    "group": "Show / hide"
+  },
+  "visibility": {
+    "type": "dropdown",
+    "label": "When to show",
+    "value": "always",
+    "options": {
+      "always": "Always visible",
+      "popup": "Pop up at certain moments, then hide"
+    },
+    "group": "Visibility"
+  },
+  "popStart": {
+    "type": "checkbox",
+    "label": "Pop up when a song starts",
+    "value": true,
+    "group": "Visibility"
+  },
+  "popMid": {
+    "type": "checkbox",
+    "label": "Pop up halfway through long songs",
+    "value": true,
+    "group": "Visibility"
+  },
+  "popMidMinutes": {
+    "type": "slider",
+    "label": "Long song = at least (minutes)",
+    "value": 4,
+    "min": 1,
+    "max": 15,
+    "step": 0.5,
+    "group": "Visibility"
+  },
+  "popEnd": {
+    "type": "checkbox",
+    "label": "Show the next song before the current one ends",
+    "value": true,
+    "group": "Visibility"
+  },
+  "popEndSeconds": {
+    "type": "slider",
+    "label": "Seconds before the end",
+    "value": 10,
+    "min": 5,
+    "max": 60,
+    "step": 5,
+    "group": "Visibility"
+  },
+  "showSeconds": {
+    "type": "slider",
+    "label": "Seconds visible each time",
+    "value": 15,
+    "min": 5,
+    "max": 120,
+    "step": 5,
+    "group": "Visibility"
+  },
+  "animType": {
+    "type": "dropdown",
+    "label": "Entrance animation (Hanging neon: Slide = Drop)",
+    "value": "slide",
+    "options": {
+      "slide": "Slide",
+      "fade": "Fade",
+      "bounce": "Bounce",
+      "zoom": "Zoom",
+      "flip": "Flip",
+      "drop": "Drop & swing (like a hanging sign)",
+      "none": "None (instant)"
+    },
+    "group": "Animation"
+  },
+  "animFrom": {
+    "type": "dropdown",
+    "label": "Comes in from (Slide, Bounce, Flip)",
+    "value": "bottom",
+    "options": {
+      "bottom": "Bottom",
+      "top": "Top",
+      "left": "Left",
+      "right": "Right"
+    },
+    "group": "Animation"
+  },
+  "animDistance": {
+    "type": "slider",
+    "label": "Distance (px; big = enters from the edge)",
+    "value": 20,
+    "min": 0,
+    "max": 600,
+    "step": 10,
+    "group": "Animation"
+  },
+  "animSpeed": {
+    "type": "slider",
+    "label": "Speed in and out (seconds)",
+    "value": 0.4,
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "group": "Animation"
+  },
+  "outType": {
+    "type": "dropdown",
+    "label": "Exit animation",
+    "value": "same",
+    "options": {
+      "same": "Same as the entrance",
+      "slide": "Slide",
+      "fade": "Fade",
+      "bounce": "Bounce",
+      "zoom": "Zoom",
+      "flip": "Flip",
+      "drop": "Pull up (like a hanging sign)",
+      "none": "None (instant)"
+    },
+    "group": "Animation"
+  },
+  "outTo": {
+    "type": "dropdown",
+    "label": "Leaves towards (Slide, Bounce, Flip)",
+    "value": "same",
+    "options": {
+      "same": "Same side it came in from",
+      "bottom": "Bottom",
+      "top": "Top",
+      "left": "Left",
+      "right": "Right"
+    },
+    "group": "Animation"
+  },
+  "changeAnim": {
+    "type": "dropdown",
+    "label": "When the content changes (new song, notices, playing next)",
+    "value": "fade",
+    "options": {
+      "fade": "Fade",
+      "slide": "Slide the text",
+      "replay": "Leave and come back in (exit + entrance)",
+      "none": "None (instant)"
+    },
+    "group": "Animation"
+  },
+  "changeSpeed": {
+    "type": "slider",
+    "label": "Content change speed (seconds)",
+    "value": 0.25,
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "group": "Animation"
+  },
+  "noticeSkip": {
+    "type": "checkbox",
+    "label": "Skipped: show when a song is skipped",
+    "value": true,
+    "group": "Notices"
+  },
+  "skipText": {
+    "type": "text",
+    "label": "Skipped: text",
+    "value": "SKIPPED",
+    "group": "Notices"
+  },
+  "skipSeconds": {
+    "type": "slider",
+    "label": "Skipped: seconds on screen",
+    "value": 4,
+    "min": 2,
+    "max": 15,
+    "step": 1,
+    "group": "Notices"
+  },
+  "noticeAdded": {
+    "type": "checkbox",
+    "label": "Added to queue: show when someone adds a song",
+    "value": true,
+    "group": "Notices"
+  },
+  "addedText": {
+    "type": "text",
+    "label": "Added to queue: text",
+    "value": "ADDED TO QUEUE",
+    "group": "Notices"
+  },
+  "addedSeconds": {
+    "type": "slider",
+    "label": "Added to queue: seconds on screen",
+    "value": 4,
+    "min": 2,
+    "max": 15,
+    "step": 1,
+    "group": "Notices"
+  },
+  "noticeVolume": {
+    "type": "checkbox",
+    "label": "Volume: show changes (command typed by a mod or you)",
+    "value": true,
+    "group": "Notices"
+  },
+  "volumeText": {
+    "type": "text",
+    "label": "Volume: text",
+    "value": "VOLUME",
+    "group": "Notices"
+  },
+  "volumeSeconds": {
+    "type": "slider",
+    "label": "Volume: seconds on screen",
+    "value": 4,
+    "min": 2,
+    "max": 15,
+    "step": 1,
+    "group": "Notices"
+  },
+  "noticeVotes": {
+    "type": "checkbox",
+    "label": "Skip votes: show the vote count",
+    "value": true,
+    "group": "Notices"
+  },
+  "votesText": {
+    "type": "text",
+    "label": "Skip votes: text",
+    "value": "Skip votes:",
+    "group": "Notices"
+  },
+  "votesSeconds": {
+    "type": "slider",
+    "label": "Skip votes: seconds it pops up on a new vote (pop-up mode)",
+    "value": 4,
+    "min": 2,
+    "max": 15,
+    "step": 1,
+    "group": "Notices"
+  },
+  "popCmd": {
+    "type": "checkbox",
+    "label": "Pop up when someone types a now-playing command",
+    "value": true,
+    "group": "Chat commands"
+  },
+  "nowCmd": {
+    "type": "text",
+    "label": "Now-playing commands (aliases separated by commas)",
+    "value": "!nowplaying, !np",
+    "group": "Chat commands"
+  },
+  "nowWho": {
+    "type": "dropdown",
+    "label": "Who can use the now-playing commands",
+    "value": "all",
+    "options": {
+      "all": "Everyone",
+      "mods": "Only mods and you"
+    },
+    "group": "Chat commands"
+  },
+  "nowCooldown": {
+    "type": "slider",
+    "label": "Cooldown for viewers (seconds; mods skip it)",
+    "value": 30,
+    "min": 0,
+    "max": 300,
+    "step": 5,
+    "group": "Chat commands"
+  },
+  "skipCmd": {
+    "type": "text",
+    "label": "Skip commands (aliases separated by commas)",
+    "value": "!skip",
+    "group": "Chat commands"
+  },
+  "volumeCmd": {
+    "type": "text",
+    "label": "Volume commands (aliases separated by commas)",
+    "value": "!volume, !vol",
+    "group": "Chat commands"
+  },
+  "neonColor": {
+    "type": "colorpicker",
+    "label": "Tube color (border, title glow, bar)",
+    "value": "#3DF5E0",
+    "group": "Only for: Neon sign, Hanging neon, Synthwave"
+  },
+  "neonColor2": {
+    "type": "colorpicker",
+    "label": "Accent color (art, artist, label, bolt)",
+    "value": "#FF3DF2",
+    "group": "Only for: Neon sign, Hanging neon, Synthwave"
+  },
+  "showBolt": {
+    "type": "checkbox",
+    "label": "Show the bolt",
+    "value": true,
+    "group": "Only for: Neon sign, Hanging neon, Synthwave"
+  },
+  "neonFlicker": {
+    "type": "checkbox",
+    "label": "Flicker now and then",
+    "value": true,
+    "group": "Only for: Neon sign, Hanging neon, Synthwave"
+  },
+  "hangPalette": {
+    "type": "dropdown",
+    "label": "Colors",
+    "value": "neon",
+    "options": {
+      "neon": "Same as Neon sign (tube + accent)",
+      "custom": "Its own colors (below)"
+    },
+    "group": "Only for: Hanging neon"
+  },
+  "hangColor": {
+    "type": "colorpicker",
+    "label": "Own tube color (border, title glow, bar)",
+    "value": "#FF7A1A",
+    "group": "Only for: Hanging neon"
+  },
+  "hangColor2": {
+    "type": "colorpicker",
+    "label": "Own accent color (art, artist, label, bolt)",
+    "value": "#FFFFFF",
+    "group": "Only for: Hanging neon"
+  },
+  "lcdColor": {
+    "type": "colorpicker",
+    "label": "Screen color",
+    "value": "#8CFF7A",
+    "group": "Only for: LCD screen"
+  },
+  "vhsColor": {
+    "type": "colorpicker",
+    "label": "Screen color",
+    "value": "#1B2FC4",
+    "group": "Only for: VHS"
+  },
+  "termColor": {
+    "type": "colorpicker",
+    "label": "Text color",
+    "value": "#FFB000",
+    "group": "Only for: Terminal"
+  },
+  "glassMode": {
+    "type": "dropdown",
+    "label": "Background",
+    "value": "cover",
+    "options": {
+      "cover": "Blurred cover art",
+      "clear": "See-through (shows what's behind in OBS)"
+    },
+    "group": "Only for: Frosted glass"
+  },
+  "glassTint": {
+    "type": "slider",
+    "label": "Darkness when see-through",
+    "value": 0.3,
+    "min": 0,
+    "max": 0.9,
+    "step": 0.05,
+    "group": "Only for: Frosted glass"
+  },
+  "splitTitle": {
+    "type": "checkbox",
+    "label": "Split 'Artist - Song' titles",
+    "value": true,
+    "group": "Advanced"
+  },
+  "pollSeconds": {
+    "type": "number",
+    "label": "Check every (seconds)",
+    "value": 5,
+    "min": 2,
+    "max": 30,
+    "group": "Advanced"
+  }
+}

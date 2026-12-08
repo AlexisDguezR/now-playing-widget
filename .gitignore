@@ -1,0 +1,10 @@
+# Development notes for Claude Code (not for users)
+CLAUDE.md
+.claude/
+
+# Debug captures that may hold account data
+output.txt
+share.js
+
+# macOS
+.DS_Store

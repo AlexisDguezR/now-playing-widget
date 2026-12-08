@@ -1,0 +1,1447 @@
+@import url('https://fonts.googleapis.com/css?family={{fontName}}:400,700');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: transparent; overflow: hidden; }
+body { font-family: '{{fontName}}', sans-serif; }
+
+/* ---------- Base (Card layout) ---------- */
+#np {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: {{width}}px;
+  padding: 12px;
+  background: {{bgColor}};
+  color: {{textColor}};
+  border-radius: {{radius}}px;
+  transition: opacity .4s, transform .4s;
+}
+#np.shadow { box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+#np.hidden { opacity: 0; transform: translateY(20px); }
+
+/* ---------- Art ---------- */
+.art-wrap { flex-shrink: 0; position: relative; }
+
+/* YouTube thumbnails are 16:9: fill the height and crop the sides,
+   so square art never shows black bars. Zoom crops further. */
+.cover {
+  background-color: #111;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto calc(100% * {{artZoom}});
+}
+#art { width: 96px; height: 96px; }
+
+.shape-square  #art { border-radius: 0; }
+.shape-rounded #art { border-radius: max(6px, calc({{radius}}px * .7)); }
+.shape-circle  #art { border-radius: 50%; }
+
+.disc { display: none; }
+
+/* ---------- Text ---------- */
+.info { flex: 1; min-width: 0; }
+
+.line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#title { font-size: {{titleSize}}px; font-weight: 700; }
+#artist {
+  font-size: calc({{titleSize}}px * .78);
+  color: {{subColor}};
+  margin-top: 2px;
+}
+#artist.is-empty, #req:empty { display: none; }
+#req { font-size: 12px; color: {{subColor}}; opacity: .8; margin-top: 2px; }
+
+/* Marquee: only added by JS when the text doesn't fit */
+.line.scroll {
+  text-overflow: clip;
+  text-align: left;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent);
+          mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent);
+}
+.line.scroll .txt {
+  display: inline-block;
+  animation: marquee var(--dur, 8s) ease-in-out infinite alternate;
+}
+@keyframes marquee {
+  0%, 15%   { transform: translateX(0); }
+  85%, 100% { transform: translateX(var(--dist, 0px)); }
+}
+
+/* ---------- Progress ---------- */
+.progress { margin-top: 8px; }
+.bar {
+  height: 5px;
+  background: {{barBg}};
+  border-radius: 3px;
+  overflow: hidden;
+}
+#fill {
+  height: 100%;
+  width: 0;
+  background: {{accent}};
+  transition: width .25s linear;
+}
+#time {
+  font-size: 12px;
+  color: {{subColor}};
+  margin-top: 4px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+/* ---------- Show / hide toggles ---------- */
+.no-art .art-wrap,
+.no-artist #artist,
+.no-req #req,
+.no-bar .bar,
+.no-time #time { display: none; }
+
+/* ---------- New pieces (only some layouts show them) ---------- */
+#label, .eq, .tape { display: none; }
+#next {
+  font-size: 12px;
+  color: {{subColor}};
+  opacity: .8;
+  margin-top: 2px;
+}
+#next.is-empty,
+.no-next #next,
+.no-label #label,
+.no-eq .eq { display: none; }
+.layout-compact #next { display: none; }
+
+/* Equalizer: decorative only (the widget can't hear the music) */
+.eq i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  transform-origin: bottom;
+  animation: eq .9s ease-in-out infinite alternate;
+}
+.eq i:nth-child(2) { animation-duration: .7s; animation-delay: -.3s; }
+.eq i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.6s; }
+.eq i:nth-child(4) { animation-duration: .8s; animation-delay: -.2s; }
+.eq i:nth-child(5) { animation-duration: 1s; animation-delay: -.5s; }
+@keyframes eq {
+  0%   { transform: scaleY(.2); }
+  50%  { transform: scaleY(1); }
+  100% { transform: scaleY(.4); }
+}
+
+/* ---------- Compact bar ---------- */
+#np.layout-compact { padding: 8px 16px 8px 8px; gap: 10px; }
+.layout-compact #art { width: 44px; height: 44px; }
+.layout-compact .text { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.layout-compact #title { flex-shrink: 1; min-width: 0; font-size: calc({{titleSize}}px * .85); }
+.layout-compact #artist { margin: 0; flex-shrink: 2; min-width: 0; }
+.layout-compact #artist::before { content: '\2022\00a0'; }
+.layout-compact #req { display: none; }
+.layout-compact .progress { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.layout-compact .bar { flex: 1; height: 3px; }
+.layout-compact #time { margin: 0; }
+
+/* ---------- Album cover ---------- */
+#np.layout-vertical {
+  flex-direction: column;
+  align-items: stretch;
+  width: calc({{width}}px * .6);
+  padding: 14px;
+}
+.layout-vertical #art { width: 100%; height: auto; aspect-ratio: 1; }
+.layout-vertical .info { text-align: center; }
+.layout-vertical #time { text-align: center; }
+
+/* ---------- Vinyl (always round) ---------- */
+#np.layout-vinyl #art {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 6px solid #111;
+  box-shadow: 0 0 0 2px #333;
+  animation: spin 6s linear infinite;
+}
+.layout-vinyl .art-wrap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: {{bgColor}};
+  border: 2px solid #222;
+}
+
+/* ---------- Sleeve + vinyl ---------- */
+#np.layout-sleeve {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 18px;
+}
+.layout-sleeve .art-wrap { width: 195px; height: 130px; }
+.layout-sleeve #art {
+  position: relative;
+  z-index: 2;
+  width: 130px;
+  height: 130px;
+  box-shadow: 4px 0 14px rgba(0,0,0,.6);
+}
+.layout-sleeve .disc {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 65px;
+  width: 120px;
+  height: 120px;
+  transition: left .8s cubic-bezier(.2, .8, .2, 1) .3s;
+}
+#np.layout-sleeve.hidden .disc { left: 5px; transition-delay: 0s; }
+.record {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-radial-gradient(circle, #121212 0 2px, #1d1d1d 2px 3px);
+  box-shadow: 0 0 0 1px #000, 0 4px 12px rgba(0,0,0,.5);
+  animation: spin 4s linear infinite;
+}
+#discArt {
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #0b0b0b;
+}
+.disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #000 0 3px, transparent 4px),
+    conic-gradient(from 30deg,
+      transparent 0 20%, rgba(255,255,255,.09) 25%, transparent 30% 70%,
+      rgba(255,255,255,.09) 75%, transparent 80%);
+}
+.layout-sleeve .info { text-shadow: 0 2px 6px rgba(0,0,0,.85); }
+.layout-sleeve .bar { box-shadow: 0 1px 4px rgba(0,0,0,.6); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Neon sign ----------
+   Like the channel's "Stream is starting" sign: metal mesh plate,
+   cyan neon tube around it, white letters with cyan glow,
+   pink accents and a pink bolt on the tube. */
+.bolt { display: none; }
+
+#np.layout-neon {
+  position: relative;
+  margin: 14px;
+  width: calc({{width}}px - 28px);
+  padding: 16px;
+  border: 2px solid {{neonColor}};
+  background:
+    repeating-linear-gradient(60deg,
+      rgba(255,255,255,.05) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(-60deg,
+      rgba(255,255,255,.05) 0 1px, transparent 1px 10px),
+    {{bgColor}};
+  box-shadow:
+    0 0 4px {{neonColor}},
+    0 0 14px {{neonColor}},
+    inset 0 0 4px {{neonColor}},
+    inset 0 0 14px rgba(0,0,0,.6);
+}
+
+.layout-neon #art {
+  border: 2px solid {{neonColor2}};
+  box-shadow:
+    0 0 6px {{neonColor2}},
+    0 0 16px {{neonColor2}},
+    inset 0 0 6px {{neonColor2}};
+}
+
+/* Lines clip with overflow:hidden (for the marquee), which cut the
+   glow into a box. Give the glow room above and below, and fade it
+   out on the sides instead of cutting it. */
+#np.layout-neon .line {
+  padding: 22px 20px;
+  margin: -22px -20px;
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent, #000 20px, #000 calc(100% - 20px), transparent);
+          mask-image: linear-gradient(90deg,
+    transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+#np.layout-neon #artist { margin-top: -20px; }
+/* Flex column: margins add up instead of collapsing, so the
+   negative margins cancel the glow padding exactly */
+.layout-neon .text { display: flex; flex-direction: column; }
+/* Wider gap so the title's glow area doesn't overlap the art */
+#np.layout-neon { gap: 24px; }
+.layout-neon #title {
+  color: {{textColor}};
+  font-weight: 400;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 6px {{neonColor}},
+    0 0 12px {{neonColor}},
+    0 0 20px {{neonColor}};
+}
+.layout-neon #artist {
+  color: {{neonColor2}};
+  text-shadow: 0 0 4px {{neonColor2}}, 0 0 12px {{neonColor2}};
+}
+.layout-neon #time { text-shadow: 0 0 6px rgba(255,255,255,.4); }
+
+.layout-neon .bar { overflow: visible; height: 4px; }
+.layout-neon #fill {
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 4px {{neonColor}}, 0 0 10px {{neonColor}};
+}
+
+/* Pink bolt sitting on the bottom tube */
+.layout-neon .bolt {
+  display: block;
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  width: 14px;
+  height: 24px;
+  margin-left: -7px;
+  -webkit-filter:
+    drop-shadow(0 0 2px {{neonColor2}}) drop-shadow(0 0 6px {{neonColor2}});
+          filter:
+    drop-shadow(0 0 2px {{neonColor2}}) drop-shadow(0 0 6px {{neonColor2}});
+}
+.layout-neon .bolt i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: {{neonColor2}};
+  -webkit-clip-path:
+    polygon(60% 0, 5% 58%, 45% 58%, 30% 100%, 95% 38%, 55% 38%);
+          clip-path:
+    polygon(60% 0, 5% 58%, 45% 58%, 30% 100%, 95% 38%, 55% 38%);
+}
+
+/* Sign "turns on" when a new song starts */
+#np.layout-neon.changed #title { animation: neon-on 1.4s linear; }
+#np.layout-neon.changed #art {
+  animation: neon-on 1.4s linear .2s backwards;
+}
+
+/* Random buzz, like a tube that's going bad */
+#np.layout-neon.flicker #artist { animation: neon-buzz 9s infinite; }
+#np.layout-neon.flicker .bolt { animation: neon-buzz 13s 4s infinite; }
+
+/* "NOW PLAYING" sign above the title, like "STREAM IS" */
+.layout-neon #label {
+  display: inline-block;
+  color: {{neonColor2}};
+  font-size: calc({{titleSize}}px * .6);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+  margin-bottom: 2px;
+  text-shadow: 0 0 3px {{neonColor2}}, 0 0 10px {{neonColor2}};
+}
+.layout-neon.no-label #label { display: none; }
+
+/* Metal clips holding the tube, top and bottom */
+#np.layout-neon::before,
+#np.layout-neon::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  height: 10px;
+  pointer-events: none;
+  background:
+    linear-gradient(#e0e0e0, #6e6e6e) left center / 7px 10px no-repeat,
+    linear-gradient(#e0e0e0, #6e6e6e) right center / 7px 10px no-repeat;
+}
+#np.layout-neon::before { top: -6px; }
+#np.layout-neon::after  { bottom: -6px; }
+
+/* Neon equalizer next to the time */
+.layout-neon .progress { display: flow-root; }
+.layout-neon .eq {
+  display: flex;
+  float: left;
+  gap: 2px;
+  height: 12px;
+  margin-top: 6px;
+}
+.layout-neon .eq i {
+  background: {{neonColor2}};
+  border-radius: 2px;
+  box-shadow: 0 0 4px {{neonColor2}};
+}
+.layout-neon.no-eq .eq { display: none; }
+
+@keyframes neon-on {
+  0%   { opacity: .1; }
+  8%   { opacity: 1; }
+  10%  { opacity: .2; }
+  18%  { opacity: .9; }
+  20%  { opacity: .3; }
+  32%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes neon-buzz {
+  0%, 90%, 92%, 95%, 100% { opacity: 1; }
+  91%  { opacity: .35; }
+  93%  { opacity: .55; }
+  94%  { opacity: .2; }
+}
+
+/* ---------- Ticker ----------
+   One thin line for the bottom of the screen: tag, text,
+   and a hairline progress bar along the bottom edge. */
+#np.layout-ticker {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 14px 8px 6px;
+  gap: 10px;
+}
+.layout-ticker #art { width: 28px; height: 28px; }
+.layout-ticker .info { display: flex; align-items: center; gap: 10px; }
+.layout-ticker #label {
+  display: block;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: {{accent}};
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.layout-ticker.no-label #label { display: none; }
+.layout-ticker .text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.layout-ticker #title {
+  flex-shrink: 1;
+  min-width: 0;
+  font-size: calc({{titleSize}}px * .8);
+}
+.layout-ticker #artist {
+  margin: 0;
+  flex-shrink: 2;
+  min-width: 0;
+  font-size: calc({{titleSize}}px * .7);
+}
+.layout-ticker #artist::before { content: '\2022\00a0'; }
+.layout-ticker #req,
+.layout-ticker #next,
+.layout-ticker #time,
+.layout-ticker .eq { display: none; }
+.layout-ticker .progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+}
+.layout-ticker .bar { height: 2px; border-radius: 0; }
+
+/* ---------- LCD screen ----------
+   Old car-stereo display: green pixel text, scanlines,
+   segmented bar and a little equalizer. */
+#np.layout-lcd {
+  position: relative;
+  background: #07120a;
+  color: {{lcdColor}};
+  border: 6px solid #1b1b1b;
+  border-radius: calc({{radius}}px * .5);
+  box-shadow:
+    inset 0 0 18px rgba(0,0,0,.9),
+    0 0 0 1px #000,
+    0 8px 24px rgba(0,0,0,.45);
+}
+#np.layout-lcd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: repeating-linear-gradient(0deg,
+    rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
+}
+#np.layout-lcd #art {
+  border-radius: 2px;
+  -webkit-filter: grayscale(1) contrast(1.2) brightness(.85);
+          filter: grayscale(1) contrast(1.2) brightness(.85);
+}
+.layout-lcd .art-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: {{lcdColor}};
+  mix-blend-mode: multiply;
+}
+.layout-lcd #label {
+  display: block;
+  font-size: 13px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+.layout-lcd #label::before { content: '\25B6\00a0'; }
+.layout-lcd.no-label #label { display: none; }
+.layout-lcd #title {
+  color: {{lcdColor}};
+  font-weight: 400;
+  font-size: calc({{titleSize}}px * 1.2);
+  text-shadow: 0 0 6px {{lcdColor}};
+}
+.layout-lcd #artist,
+.layout-lcd #req,
+.layout-lcd #next,
+.layout-lcd #time {
+  color: {{lcdColor}};
+  text-shadow: 0 0 4px {{lcdColor}};
+}
+.layout-lcd #artist { font-size: calc({{titleSize}}px * .95); opacity: .85; }
+.layout-lcd #req,
+.layout-lcd #next,
+.layout-lcd #time { font-size: 15px; opacity: .7; }
+.layout-lcd .progress { display: flow-root; }
+.layout-lcd .bar {
+  position: relative;
+  height: 8px;
+  border-radius: 0;
+  background: transparent;
+}
+.layout-lcd .bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .18;
+  background: repeating-linear-gradient(90deg,
+    {{lcdColor}} 0 6px, transparent 6px 8px);
+}
+.layout-lcd #fill {
+  position: relative;
+  background: repeating-linear-gradient(90deg,
+    {{lcdColor}} 0 6px, transparent 6px 8px);
+}
+.layout-lcd .eq {
+  display: flex;
+  float: left;
+  gap: 2px;
+  height: 12px;
+  margin-top: 6px;
+}
+.layout-lcd .eq i { width: 4px; background: {{lcdColor}}; }
+.layout-lcd.no-eq .eq { display: none; }
+
+/* ---------- Cassette ----------
+   Tape shell with a paper label (art + text) and two reels.
+   The tape moves from the left reel to the right one as the
+   song plays (JS sets --p from 0 to 1). */
+#np.layout-cassette {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 60px;
+  grid-template-areas: "art info" "tape tape";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 10px;
+  padding: 20px 20px 18px;
+  background:
+    radial-gradient(circle at 9px 9px, #777 0 2px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) 9px,
+      #777 0 2px, transparent 3px),
+    radial-gradient(circle at 9px calc(100% - 9px),
+      #777 0 2px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),
+      #777 0 2px, transparent 3px),
+    {{bgColor}};
+}
+.layout-cassette.no-art { grid-template-areas: "info info" "tape tape"; }
+
+/* Paper label: covers the top row, ends just above the reels */
+#np.layout-cassette::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 84px;
+  border-radius: 6px;
+  background:
+    linear-gradient({{accent}}, {{accent}}) top / 100% 6px no-repeat,
+    repeating-linear-gradient(180deg,
+      transparent 0 17px, rgba(0,0,0,.07) 17px 18px),
+    #f1e7d0;
+}
+.layout-cassette .art-wrap { grid-area: art; z-index: 1; }
+.layout-cassette .info { grid-area: info; position: relative; z-index: 1; }
+.layout-cassette #art { width: 64px; height: 64px; }
+.layout-cassette #title { color: #1b1b1b; }
+.layout-cassette #artist { color: #3a3a3a; }
+.layout-cassette #req,
+.layout-cassette #time { color: #555; opacity: 1; }
+.layout-cassette #next { display: none; }
+.layout-cassette .bar { background: rgba(0,0,0,.12); }
+
+/* Window with the reels */
+.layout-cassette .tape {
+  grid-area: tape;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  margin: 0 14%;
+  padding: 0 14px;
+  border-radius: 30px;
+  border: 2px solid #000;
+  background: rgba(0,0,0,.55);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.8);
+}
+.reel {
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+.reel:first-child { --amt: calc(1 - var(--p, 0)); }
+.reel:last-child  { --amt: var(--p, 0); }
+/* Wound tape: grows or shrinks with the progress */
+.reel::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(24px + 28px * var(--amt));
+  height: calc(24px + 28px * var(--amt));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #7a5640, #3b2719);
+  transition: width 1s linear, height 1s linear;
+}
+/* Hub with teeth, spinning */
+.reel::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  background:
+    radial-gradient(circle, #111 0 4px, transparent 5px),
+    repeating-conic-gradient(#ddd 0 20deg, #8a8a8a 20deg 60deg);
+  animation: spin 3s linear infinite;
+}
+
+
+/* Blurred art behind the Glass layout */
+#bgArt { display: none; }
+
+/* ---------- VHS ----------
+   VCR on-screen display: blue screen, white pixel text with a
+   red/cyan color split, scanlines, a rolling tracking band and
+   a small jitter now and then. */
+#np.layout-vhs {
+  position: relative;
+  overflow: hidden;
+  background: {{vhsColor}};
+  color: #fff;
+  border-radius: calc({{radius}}px * .6);
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,.55),
+    0 8px 24px rgba(0,0,0,.45);
+}
+#np.layout-vhs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg,
+    rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+}
+#np.layout-vhs::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20%;
+  height: 18px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(transparent,
+    rgba(255,255,255,.14), transparent);
+  animation: vhs-band 6s linear infinite;
+}
+.layout-vhs .info {
+  text-transform: uppercase;
+  text-shadow:
+    -1.5px 0 rgba(255,40,90,.75),
+     1.5px 0 rgba(40,220,255,.75);
+}
+.layout-vhs .info,
+.layout-vhs .art-wrap { animation: vhs-jitter 7s infinite; }
+#np.layout-vhs #art {
+  border-radius: 0;
+  -webkit-filter: saturate(1.3) contrast(1.1) blur(.4px);
+          filter: saturate(1.3) contrast(1.1) blur(.4px);
+}
+.layout-vhs #label {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+.layout-vhs #label::after { content: '\00a0\25B6'; }
+.layout-vhs #title {
+  font-weight: 400;
+  font-size: calc({{titleSize}}px * 1.2);
+}
+#np.layout-vhs.changed #title { animation: vhs-glitch .7s steps(1); }
+.layout-vhs #artist {
+  color: #fff;
+  opacity: .9;
+  font-size: calc({{titleSize}}px * .95);
+}
+.layout-vhs #req,
+.layout-vhs #next,
+.layout-vhs #time { color: #fff; font-size: 16px; opacity: .85; }
+.layout-vhs .bar {
+  height: 6px;
+  border-radius: 0;
+  background: rgba(255,255,255,.25);
+}
+.layout-vhs #fill { background: #fff; }
+
+@keyframes vhs-band {
+  0%   { top: -20%; }
+  100% { top: 120%; }
+}
+@keyframes vhs-jitter {
+  0%, 93%, 97%, 100% { transform: translateX(0); }
+  94% { transform: translateX(-3px); }
+  95% { transform: translateX(2px); }
+  96% { transform: translateX(-1px); }
+}
+@keyframes vhs-glitch {
+  0%   { transform: translateX(-6px) skewX(-8deg); opacity: .4; }
+  20%  { transform: translateX(4px); opacity: 1; }
+  40%  { transform: translateX(-2px) skewX(6deg); opacity: .6; }
+  60%  { transform: translateX(0); opacity: 1; }
+}
+
+/* ---------- Terminal ----------
+   Console window: title bar with three dots, "$ now playing"
+   prompt with a blinking cursor, the title typed in letter by
+   letter, and a text progress bar (built in JS). */
+#np.layout-terminal {
+  position: relative;
+  align-items: flex-start;
+  padding: 36px 16px 14px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: {{termColor}};
+  background:
+    linear-gradient(#2b2b2b, #1f1f1f) top / 100% 24px no-repeat,
+    #0d0d0d;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+#np.layout-terminal::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 46px;
+  height: 8px;
+  background:
+    radial-gradient(circle at 4px 4px, #ff5f57 0 4px, transparent 4.5px),
+    radial-gradient(circle at 19px 4px, #febc2e 0 4px, transparent 4.5px),
+    radial-gradient(circle at 34px 4px, #28c840 0 4px, transparent 4.5px);
+}
+#np.layout-terminal::after {
+  content: 'now-playing \2014  bash';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #8a8a8a;
+}
+#np.layout-terminal #art {
+  width: 72px;
+  height: 72px;
+  border-radius: 0;
+  -webkit-filter: grayscale(1) contrast(1.2);
+          filter: grayscale(1) contrast(1.2);
+}
+.layout-terminal .art-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: {{termColor}};
+  mix-blend-mode: multiply;
+}
+.layout-terminal #label {
+  display: block;
+  font-size: 13px;
+  opacity: .75;
+  text-transform: lowercase;
+  margin-bottom: 2px;
+}
+.layout-terminal #label::before { content: '$\00a0'; }
+.layout-terminal #label::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 13px;
+  margin-left: 4px;
+  vertical-align: -2px;
+  background: {{termColor}};
+  animation: blink 1s steps(1) infinite;
+}
+.layout-terminal #title {
+  color: {{termColor}};
+  font-weight: 400;
+  text-shadow: 0 0 6px {{termColor}};
+}
+/* Room for the glow (lines clip with overflow:hidden). The flex
+   column makes the negative margins add up instead of collapsing. */
+.layout-terminal .text { display: flex; flex-direction: column; }
+#np.layout-terminal #title {
+  padding: 8px 10px;
+  margin: -8px -10px;
+}
+#np.layout-terminal.changed #title {
+  animation: typing 1.2s steps(24) both;
+}
+.layout-terminal #artist { color: {{termColor}}; opacity: .8; }
+.layout-terminal #req,
+.layout-terminal #next {
+  color: {{termColor}};
+  opacity: .55;
+  font-size: 12px;
+}
+.layout-terminal #req::before,
+.layout-terminal #next::before { content: '#\00a0'; }
+.layout-terminal .bar { display: none; }
+.layout-terminal #time {
+  color: {{termColor}};
+  text-align: left;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes typing {
+  from {
+    -webkit-clip-path: inset(0 100% 0 0);
+            clip-path: inset(0 100% 0 0);
+  }
+  to {
+    -webkit-clip-path: inset(0 0 0 0);
+            clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- Pixel arcade ----------
+   Pixel box with notched corners, pixel font, a blinking label
+   and an "HP" bar that drains and turns yellow, then red. */
+#np.layout-arcade {
+  margin: 8px;
+  width: calc({{width}}px - 16px);
+  padding: 16px;
+  border-radius: 0;
+  background: #0b0b1e;
+  color: #fff;
+  box-shadow:
+    0 -4px 0 0 #fff,
+    0 4px 0 0 #fff,
+    -4px 0 0 0 #fff,
+    4px 0 0 0 #fff,
+    inset 0 0 0 4px #2b2bd6;
+}
+#np.layout-arcade #art {
+  width: 84px;
+  height: 84px;
+  border-radius: 0;
+  box-shadow:
+    0 -3px 0 0 #fff,
+    0 3px 0 0 #fff,
+    -3px 0 0 0 #fff,
+    3px 0 0 0 #fff;
+}
+.layout-arcade .line { line-height: 1.7; }
+.layout-arcade #label {
+  display: block;
+  color: #ff3d3d;
+  font-size: 10px;
+  margin-bottom: 6px;
+  animation: blink 1s steps(1) infinite;
+}
+.layout-arcade #title {
+  color: #ffd800;
+  font-weight: 400;
+  font-size: calc({{titleSize}}px * .7);
+}
+.layout-arcade #artist {
+  color: #5ff4ff;
+  font-size: calc({{titleSize}}px * .55);
+}
+.layout-arcade #req,
+.layout-arcade #next,
+.layout-arcade #time {
+  color: #fff;
+  font-size: 9px;
+  opacity: .85;
+  line-height: 1.8;
+}
+.layout-arcade .progress { display: flow-root; }
+/* Drains from the right, like a health bar */
+.layout-arcade .bar {
+  height: 10px;
+  margin: 4px 2px 0;
+  border-radius: 0;
+  transform: scaleX(-1);
+  background-color: #3cff3c;
+  background-image: repeating-linear-gradient(90deg,
+    transparent 0 8px, rgba(0,0,0,.45) 8px 10px);
+  box-shadow: 0 0 0 2px #fff;
+}
+.layout-arcade #fill { background: #0b0b1e; }
+#np.layout-arcade.mid .bar { background-color: #ffd800; }
+#np.layout-arcade.low .bar { background-color: #ff3d3d; }
+.layout-arcade .eq {
+  display: flex;
+  float: left;
+  gap: 2px;
+  height: 12px;
+  margin-top: 8px;
+}
+.layout-arcade .eq i {
+  width: 4px;
+  background: #5ff4ff;
+  animation-timing-function: steps(3);
+}
+.layout-arcade #time { margin-top: 8px; }
+
+/* ---------- Synthwave ----------
+   Purple sky, striped sun, moving pink grid, chrome title.
+   Uses the Neon colors (tube = cyan, accent = pink). */
+#np.layout-synthwave {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg,
+    #12002b 0%, #2d0b57 55%, #5a0f6e 100%);
+}
+/* Sun: solid on top, striped on the bottom half */
+#np.layout-synthwave::before {
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: 14%;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  opacity: .6;
+  background: linear-gradient(#ffe259 0%, #ff8a3d 45%, #ff2a8a 100%);
+  -webkit-mask-image:
+    linear-gradient(#000 50%, transparent 50%),
+    repeating-linear-gradient(#000 0 6px, transparent 6px 10px);
+          mask-image:
+    linear-gradient(#000 50%, transparent 50%),
+    repeating-linear-gradient(#000 0 6px, transparent 6px 10px);
+}
+/* Grid floor moving towards the viewer */
+#np.layout-synthwave::after {
+  content: '';
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 55%;
+  opacity: .45;
+  transform: perspective(90px) rotateX(55deg);
+  transform-origin: bottom;
+  background:
+    linear-gradient({{neonColor2}} 1px, transparent 1px) 0 0 / 100% 16px,
+    linear-gradient(90deg, {{neonColor2}} 1px, transparent 1px)
+      0 0 / 28px 100%;
+  -webkit-mask-image: linear-gradient(transparent, #000 40%);
+          mask-image: linear-gradient(transparent, #000 40%);
+  animation: grid-move 1.2s linear infinite;
+}
+.layout-synthwave .art-wrap { z-index: 1; }
+.layout-synthwave .info { position: relative; z-index: 1; }
+.layout-synthwave #art {
+  border: 2px solid {{neonColor2}};
+  box-shadow: 0 0 8px {{neonColor2}}, 0 0 18px {{neonColor2}};
+}
+.layout-synthwave #title {
+  font-weight: 400;
+  -webkit-filter: drop-shadow(0 0 6px {{neonColor2}});
+          filter: drop-shadow(0 0 6px {{neonColor2}});
+}
+.layout-synthwave #title .txt {
+  background: linear-gradient(180deg,
+    #fff 0%, #c7f6ff 40%, {{neonColor}} 50%, #ff9de6 65%, #fff 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+.layout-synthwave #artist {
+  color: {{neonColor}};
+  text-shadow: 0 0 8px {{neonColor}};
+}
+.layout-synthwave #req,
+.layout-synthwave #next,
+.layout-synthwave #time {
+  color: #fff;
+  opacity: .85;
+  text-shadow: 0 1px 4px rgba(0,0,0,.7);
+}
+.layout-synthwave .bar { background: rgba(255,255,255,.15); }
+.layout-synthwave #fill {
+  background: linear-gradient(90deg, {{neonColor}}, {{neonColor2}});
+}
+
+@keyframes grid-move {
+  to { background-position: 0 16px, 0 0; }
+}
+
+/* ---------- Frosted glass ----------
+   The cover, blurred and large, fills the background; a
+   see-through card sits on top. Colors change with every song. */
+#np.layout-glass {
+  position: relative;
+  overflow: hidden;
+  color: {{textColor}};
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.25);
+}
+.layout-glass #bgArt {
+  display: block;
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  right: -30px;
+  bottom: -30px;
+  background-size: cover;
+  -webkit-filter: blur(22px) saturate(1.5) brightness(.75);
+          filter: blur(22px) saturate(1.5) brightness(.75);
+}
+/* Soft shine across the glass */
+#np.layout-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.18), transparent 45%);
+}
+.layout-glass .art-wrap { z-index: 1; }
+.layout-glass .info { position: relative; z-index: 1; }
+.layout-glass #art { box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.layout-glass #artist { color: rgba(255,255,255,.85); }
+.layout-glass #req,
+.layout-glass #next,
+.layout-glass #time { color: rgba(255,255,255,.75); }
+.layout-glass .bar { background: rgba(255,255,255,.25); }
+.layout-glass #fill { background: #fff; }
+
+/* See-through glass: OBS sources can't blur what's under them,
+   so this is a clear, lightly tinted pane instead */
+#np.layout-glass.glass-clear {
+  background: rgba(10, 10, 18, {{glassTint}});
+}
+#np.layout-glass.glass-clear #bgArt { display: none; }
+.layout-glass.glass-clear .info {
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+}
+
+/* Label and equalizer toggles win over every layout */
+#np.no-label #label,
+#np.no-eq .eq { display: none; }
+
+/* "PLAYING NEXT" preview before a song ends (visibility: popup).
+   The label always shows here, even in layouts that normally
+   don't have one, so viewers know it's the next song. */
+/* Look of the label in layouts that don't style their own */
+.layout-card #label,
+.layout-compact #label,
+.layout-vertical #label,
+.layout-vinyl #label,
+.layout-sleeve #label,
+.layout-cassette #label,
+.layout-synthwave #label,
+.layout-glass #label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: {{accent}};
+  margin-bottom: 2px;
+}
+#np.previewing #label,
+#np.previewing.no-label #label { display: block; }
+#np.previewing .progress,
+#np.previewing #next { display: none !important; }
+
+/* ---------- Show / hide animation ----------
+   JS adds anim-{type} and from-{side}. The hidden state says
+   where the widget goes; the transition does the rest, so the
+   same animation plays in reverse when it hides. */
+#np {
+  transition:
+    opacity {{animSpeed}}s ease,
+    transform {{animSpeed}}s cubic-bezier(.2, .8, .2, 1);
+}
+#np.from-bottom { --dx: 0px; --dy: {{animDistance}}px; --rx: -90deg; --ry: 0deg; }
+#np.from-top    { --dx: 0px; --dy: -{{animDistance}}px; --rx: 90deg; --ry: 0deg; }
+#np.from-left   { --dx: -{{animDistance}}px; --dy: 0px; --rx: 0deg; --ry: -90deg; }
+#np.from-right  { --dx: {{animDistance}}px; --dy: 0px; --rx: 0deg; --ry: 90deg; }
+
+#np.anim-slide.hidden {
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy));
+}
+#np.anim-fade.hidden {
+  opacity: 0;
+  transform: none;
+}
+#np.anim-zoom.hidden {
+  opacity: 0;
+  transform: scale(.6);
+}
+/* Overshoots a little on the way in, then settles */
+#np.anim-bounce {
+  transition-timing-function: ease, cubic-bezier(.34, 1.7, .5, 1);
+}
+#np.anim-bounce.hidden {
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy));
+  transition-timing-function: ease, cubic-bezier(.5, 0, .75, 0);
+}
+/* Swings in like a sign on a hinge */
+#np.anim-flip.from-bottom { transform-origin: bottom; }
+#np.anim-flip.from-top    { transform-origin: top; }
+#np.anim-flip.from-left   { transform-origin: left; }
+#np.anim-flip.from-right  { transform-origin: right; }
+#np.anim-flip.hidden {
+  opacity: 0;
+  transform: perspective(600px) rotateX(var(--rx)) rotateY(var(--ry));
+}
+#np.anim-none { transition: none; }
+#np.anim-none.hidden { opacity: 0; transform: none; }
+
+/* Before showing, JS moves the widget (with no transition) to
+   where the entrance starts, which can differ from the exit */
+#np.no-trans { transition: none !important; }
+
+/* ---------- Change animation ----------
+   When the content changes while the widget is on screen (new
+   song, notice, "playing next"), JS adds swap-out, changes the
+   content halfway, then swap-in jumps to the start of the way
+   back in. */
+#np .art-wrap,
+#np .info {
+  transition:
+    opacity {{changeSpeed}}s ease,
+    transform {{changeSpeed}}s ease;
+}
+#np.swap-out .art-wrap,
+#np.swap-out .info,
+#np.swap-in .art-wrap,
+#np.swap-in .info { opacity: 0; }
+#np.swap-in .art-wrap,
+#np.swap-in .info { transition: none; }
+/* The card grows or shrinks to the new content's size */
+#np.resizing {
+  transition:
+    height {{changeSpeed}}s ease,
+    opacity {{animSpeed}}s ease,
+    transform {{animSpeed}}s cubic-bezier(.2, .8, .2, 1);
+}
+/* Slide: out to the left, in from the right */
+#np.change-slide.swap-out .info { transform: translateX(-24px); }
+#np.change-slide.swap-in .info { transform: translateX(24px); }
+#np.change-slide.swap-out .art-wrap,
+#np.change-slide.swap-in .art-wrap { transform: scale(.8); }
+
+/* ---------- Hanging neon sign ----------
+   Like the channel alerts: dark mesh plate hanging from two
+   cables, a glowing tube inside it with a metal connector at the
+   bottom, white letters with glow. Pairs with the Drop animation:
+   it falls in dark, swings, then the tube turns on. */
+/* Colors: same as the Neon sign by default (tube = cyan,
+   accent = pink), or one custom color for everything */
+#np.layout-neonhang {
+  --tube: {{neonColor}};
+  --acc: {{neonColor2}};
+}
+#np.layout-neonhang.hang-custom {
+  --tube: {{hangColor}};
+  --acc: {{hangColor2}};
+}
+#np.layout-neonhang {
+  position: relative;
+  margin: 40px 14px 14px;
+  width: calc({{width}}px - 28px);
+  padding: 28px 32px;
+  gap: 18px;
+  border: 1px solid #2c2c2c;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(60deg,
+      rgba(255,255,255,.05) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(-60deg,
+      rgba(255,255,255,.05) 0 1px, transparent 1px 10px),
+    {{bgColor}};
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.6),
+    inset 0 0 12px rgba(0,0,0,.7);
+}
+/* Cables: run up past the top edge of the widget */
+#np.layout-neonhang::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 14%;
+  right: 14%;
+  height: 1200px;
+  pointer-events: none;
+  background:
+    linear-gradient(#3c3c3c, #161616) left / 2px 100% no-repeat,
+    linear-gradient(#3c3c3c, #161616) right / 2px 100% no-repeat;
+}
+/* The tube */
+#np.layout-neonhang::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 3px solid var(--tube);
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow:
+    0 0 4px var(--tube),
+    0 0 12px var(--tube),
+    0 0 24px var(--tube),
+    inset 0 0 4px var(--tube),
+    inset 0 0 12px var(--tube);
+}
+/* Bolt on the bottom of the tube, like the Neon sign
+   (accent color) */
+.layout-neonhang .bolt {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  bottom: -1px;
+  left: 50%;
+  width: 14px;
+  height: 24px;
+  margin-left: -7px;
+  -webkit-filter:
+    drop-shadow(0 0 2px var(--acc)) drop-shadow(0 0 6px var(--acc));
+          filter:
+    drop-shadow(0 0 2px var(--acc)) drop-shadow(0 0 6px var(--acc));
+}
+.layout-neonhang .bolt i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--acc);
+  -webkit-clip-path:
+    polygon(60% 0, 5% 58%, 45% 58%, 30% 100%, 95% 38%, 55% 38%);
+          clip-path:
+    polygon(60% 0, 5% 58%, 45% 58%, 30% 100%, 95% 38%, 55% 38%);
+}
+#np.layout-neonhang.flicker .bolt {
+  animation: neon-buzz 13s 4s infinite;
+}
+
+/* Glowing frame on the art, like the Neon sign */
+.layout-neonhang #art {
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--acc);
+  box-shadow:
+    0 0 6px var(--acc),
+    0 0 16px var(--acc),
+    inset 0 0 6px var(--acc);
+}
+.layout-neonhang.no-art .info { text-align: center; }
+
+/* Room for the glow (same trick as Neon) */
+.layout-neonhang .text { display: flex; flex-direction: column; }
+#np.layout-neonhang .text .line {
+  padding: 18px 16px;
+  margin: -18px -16px;
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent, #000 16px, #000 calc(100% - 16px), transparent);
+          mask-image: linear-gradient(90deg,
+    transparent, #000 16px, #000 calc(100% - 16px), transparent);
+}
+#np.layout-neonhang #artist { margin-top: -16px; }
+
+.layout-neonhang #label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--acc);
+  text-shadow: 0 0 4px var(--acc), 0 0 10px var(--acc);
+}
+.layout-neonhang #title {
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 8px var(--tube),
+    0 0 18px var(--tube);
+}
+.layout-neonhang #artist {
+  color: var(--acc);
+  text-shadow: 0 0 4px var(--acc), 0 0 12px var(--acc);
+}
+.layout-neonhang #req,
+.layout-neonhang #next,
+.layout-neonhang #time { color: rgba(255,255,255,.75); }
+.layout-neonhang .bar {
+  overflow: visible;
+  height: 4px;
+  background: rgba(255,255,255,.15);
+}
+.layout-neonhang #fill {
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 4px var(--tube), 0 0 10px var(--tube);
+}
+
+/* The tube and the letters turn on once the sign has landed */
+#np.layout-neonhang:not(.hidden)::after,
+#np.layout-neonhang:not(.hidden) #title,
+#np.layout-neonhang:not(.hidden) #artist {
+  animation: neon-on 1.3s linear calc({{animSpeed}}s * 1.6) backwards;
+}
+/* The bolt lights up with the tube, then keeps its buzz */
+#np.layout-neonhang:not(.hidden) .bolt {
+  animation:
+    neon-on 1.3s linear calc({{animSpeed}}s * 1.6) backwards,
+    neon-buzz 13s calc({{animSpeed}}s * 1.6 + 4s) infinite;
+}
+#np.layout-neonhang:not(.flicker):not(.hidden) .bolt {
+  animation: neon-on 1.3s linear calc({{animSpeed}}s * 1.6) backwards;
+}
+
+/* ---------- Drop & swing animation ----------
+   Falls from above, bounces a little, swings on its cables and
+   settles. Hiding pulls it back up. Works with any layout. */
+#np.anim-drop { transform-origin: top center; }
+#np.anim-drop:not(.hidden) {
+  animation: drop-swing calc({{animSpeed}}s * 3.5) both;
+}
+#np.anim-drop.hidden {
+  opacity: 0;
+  transform: translateY(-300px);
+  transition-timing-function: ease, cubic-bezier(.5, 0, .75, 0);
+}
+@keyframes drop-swing {
+  0%   { transform: translateY(-600px) rotate(0);
+         animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  40%  { transform: translateY(0) rotate(0);
+         animation-timing-function: ease-out; }
+  50%  { transform: translateY(-14px) rotate(1deg);
+         animation-timing-function: ease-in; }
+  58%  { transform: translateY(0) rotate(2.5deg); }
+  70%  { transform: translateY(0) rotate(-1.8deg); }
+  80%  { transform: translateY(0) rotate(1deg); }
+  90%  { transform: translateY(0) rotate(-.4deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+/* Bolt toggle (both neon signs) */
+#np.no-bolt .bolt { display: none; }
+
+/* ---------- Notices: skipped, added to queue, volume ----------
+   The card shows the notice for a few seconds, with the label
+   (even in layouts that normally don't show one), then goes back. */
+#votes {
+  font-size: 12px;
+  color: {{accent}};
+  font-weight: 700;
+  margin-top: 2px;
+}
+#votes:empty { display: none; }
+.volbar { display: none; }
+
+#np.notice #label,
+#np.notice.no-label #label { display: block; }
+#np.notice .progress,
+#np.notice #next,
+#np.notice #votes { display: none !important; }
+
+/* Skipped: the old song, crossed out and dimmed */
+#np.notice-skip #title .txt { text-decoration: line-through; }
+#np.notice-skip .art-wrap,
+#np.notice-skip .text { opacity: .6; }
+
+/* Volume: big number and a bar */
+#np.notice-volume #artist,
+#np.notice-volume #req { display: none; }
+#np.notice-volume .volbar {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: {{barBg}};
+}
+#volFill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: {{accent}};
+  transition: width .3s ease;
+}
+/* Layouts with their own colors */
+.layout-neon #volFill,
+.layout-neonhang #volFill { background: #fff; }
+.layout-lcd #volFill { background: {{lcdColor}}; }
+.layout-terminal #volFill { background: {{termColor}}; }
+.layout-vhs #volFill,
+.layout-glass #volFill { background: #fff; }
+.layout-lcd #votes,
+.layout-terminal #votes { color: inherit; }
+.layout-neon #votes { color: {{neonColor2}}; }
+
