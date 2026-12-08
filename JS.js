@@ -725,11 +725,21 @@ function setHidden(hidden) {
   const np = el('np');
   if (!np || hidden === np.classList.contains('hidden')) return;
   if (hidden) {
+    // The Drop entrance is a CSS animation that holds the
+    // position; removing it while hiding makes the sign jump
+    // instead of animating out. Pin where it is, stop the
+    // animation, then let the exit transition start from there.
+    const at = getComputedStyle(np).transform;
+    np.classList.add('landed');
+    np.style.transform = at === 'none' ? '' : at;
+    void np.offsetWidth;
+    np.style.transform = '';
     inClasses.forEach((c) => np.classList.remove(c));
     outClasses.forEach((c) => np.classList.add(c));
     np.classList.add('hidden');
   } else {
     np.classList.add('no-trans');
+    np.classList.remove('landed');
     outClasses.forEach((c) => np.classList.remove(c));
     inClasses.forEach((c) => np.classList.add(c));
     void np.offsetWidth;

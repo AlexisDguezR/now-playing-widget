@@ -1375,6 +1375,9 @@ body { font-family: '{{fontName}}', sans-serif; }
 #np.anim-drop:not(.hidden) {
   animation: drop-swing calc({{animSpeed}}s * 3.5) both;
 }
+/* JS adds "landed" when hiding: stops the drop animation so the
+   exit transition can start from where the sign is */
+#np.landed { animation: none !important; }
 #np.anim-drop.hidden {
   opacity: 0;
   transform: translateY(-300px);
