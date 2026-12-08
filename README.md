@@ -92,7 +92,7 @@ Lo que se salga de la caja del widget en el editor de StreamElements no se ve. S
   - **Added to queue:** alguien agregó una canción.
   - **Volume:** un mod cambió el volumen con `!volume 50`.
   - **Skip votes:** cuántos votos de skip lleva la canción.
-- **Comandos del chat.** `!nowplaying` o `!np` hacen aparecer el widget si está escondido. Puedes elegir quién lo puede usar y el cooldown. Todos los comandos aceptan alias separados por comas, por ejemplo `!skip, !saltar`.
+- **Comandos del chat.** `!nowplaying` o `!np` hacen aparecer el widget si está escondido, y `!next` muestra la siguiente canción. Puedes elegir quién lo puede usar y el cooldown. Todos los comandos aceptan alias separados por comas, por ejemplo `!skip, !saltar`.
 - **Animaciones.** Se configuran por separado:
   - la **entrada** (Slide, Fade, Bounce, Zoom, Flip, Drop & swing);
   - la **salida**;
@@ -107,10 +107,11 @@ Los comandos se configuran en el grupo **Chat commands** del panel. Cada campo a
 | Comando | Por defecto | Quién | Qué hace | Ejemplo con alias |
 |---|---|---|---|---|
 | Now playing | `!nowplaying, !np` | Todos o solo mods (configurable), con cooldown para viewers | Hace aparecer el widget si está escondido (modo *pop up*) | `!nowplaying, !np, !cancion, !ahora` |
+| Next | `!next` | Igual que Now playing (comparten el ajuste de quién y el cooldown) | Muestra "PLAYING NEXT" con la siguiente canción de la cola por unos segundos y luego regresa | `!next, !siguiente, !proxima` |
 | Skip | `!skip` | Mods y tú | Ayuda a detectar que la canción se saltó, para el aviso **Skipped** | `!skip, !saltar, !siguiente` |
 | Volume | `!volume, !vol` | Mods y tú | Muestra el aviso **Volume** con el número (0 a 100) | `!volume, !vol, !volumen` |
 
-Estos comandos no reemplazan a los de StreamElements: `!sr`, `!skip` y `!volume` los sigue manejando el Media Request. El widget solo los "escucha" en el chat para mostrar los avisos.
+Estos comandos no reemplazan a los de StreamElements: `!sr`, `!skip`, `!volume` y `!next` los sigue manejando el Media Request (por ejemplo, StreamElements sigue respondiendo en el chat). El widget solo los "escucha" en el chat para mostrar los avisos.
 
 ## Canciones pedidas (`!sr`) y playlist de respaldo
 
@@ -260,7 +261,7 @@ Anything outside the widget's box in the StreamElements editor is cut off. If th
   - **Added to queue:** someone added a song.
   - **Volume:** a mod changed the volume with `!volume 50`.
   - **Skip votes:** how many skip votes the song has.
-- **Chat commands.** `!nowplaying` or `!np` brings the widget up when it's hidden. You choose who can use it and the cooldown. Every command takes aliases separated by commas, for example `!skip, !saltar`.
+- **Chat commands.** `!nowplaying` or `!np` brings the widget up when it's hidden, and `!next` shows the next song. You choose who can use it and the cooldown. Every command takes aliases separated by commas, for example `!skip, !saltar`.
 - **Animations.** Each is set separately:
   - the **entrance** (Slide, Fade, Bounce, Zoom, Flip, Drop & swing);
   - the **exit**;
@@ -275,10 +276,11 @@ Commands are set in the **Chat commands** group of the panel. Each field takes *
 | Command | Default | Who | What it does | Example with aliases |
 |---|---|---|---|---|
 | Now playing | `!nowplaying, !np` | Everyone or mods only (configurable), with a cooldown for viewers | Brings the widget up when it's hidden (pop-up mode) | `!nowplaying, !np, !song, !current` |
+| Next | `!next` | Same as Now playing (they share the who and cooldown settings) | Shows "PLAYING NEXT" with the next song in the queue for a few seconds, then goes back | `!next, !upnext, !nextsong` |
 | Skip | `!skip` | Mods and you | Helps detect that the song was skipped, for the **Skipped** notice | `!skip, !next` |
 | Volume | `!volume, !vol` | Mods and you | Shows the **Volume** notice with the number (0 to 100) | `!volume, !vol, !v` |
 
-These commands don't replace StreamElements' own: `!sr`, `!skip` and `!volume` are still handled by Media Request. The widget only "listens" for them in chat to show the notices.
+These commands don't replace StreamElements' own: `!sr`, `!skip`, `!volume` and `!next` are still handled by Media Request (for example, StreamElements still replies in chat). The widget only "listens" for them in chat to show the notices.
 
 ## Requested songs (`!sr`) and the backup playlist
 

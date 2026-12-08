@@ -60,6 +60,10 @@ let volumeCmd = ['!volume'];
 // "!nowplaying" in chat makes the widget pop up
 let popCmd = true;
 let nowCmd = ['!nowplaying'];
+// "!next" in chat shows the next song for a few seconds
+let nextCmd = ['!next'];
+let lastNextCmd = 0;
+let nextTimer = null;
 let nowWho = 'all';
 let nowCooldown = 30000;
 let lastNowCmd = 0;
@@ -145,6 +149,8 @@ window.addEventListener('onWidgetLoad', (obj) => {
   volumeCmd = cmdList(f.volumeCmd, '!volume, !vol');
   popCmd = f.popCmd !== false;
   nowCmd = cmdList(f.nowCmd, '!nowplaying, !np');
+  // Older FIELDS have no nextCmd: "!next" still works
+  nextCmd = cmdList(f.nextCmd, '!next');
   nowWho = f.nowWho || 'all';
   nowCooldown = (Number(f.nowCooldown) || 0) * 1000;
 
@@ -393,6 +399,12 @@ window.addEventListener('onEventReceived', (obj) => {
   if (popCmd && nowCmd.includes(parts[0]) &&
       (nowWho === 'all' || isMod)) {
     showNowPlaying(isMod);
+    return;
+  }
+
+  // Anyone (or only mods) can ask what plays next
+  if (nextCmd.includes(parts[0]) && (nowWho === 'all' || isMod)) {
+    showNextSong(isMod);
     return;
   }
 
@@ -850,20 +862,57 @@ function checkPopups(elapsed, left) {
   }
 }
 
-async function startPreview() {
-  let next = null;
+// First song in the public queue that isn't the one playing
+async function fetchNext() {
   try {
     const queue = await getJSON(API + channelId + '/queue/public');
     if (Array.isArray(queue)) {
-      next = queue.find((item, i) =>
+      return queue.find((item, i) =>
         !(i === 0 && current && item.videoId === current.videoId));
     }
   } catch (e) {
     console.log('[NowPlaying]', e);
   }
+  return null;
+}
+
+// "!next" in chat: show the next song for showSeconds, then go
+// back. Mods skip the cooldown.
+async function showNextSong(isMod) {
+  if (!current || previewing || noticeActive) return;
+  if (!isMod && Date.now() - lastNextCmd < nowCooldown) return;
+  lastNextCmd = Date.now();
+
+  const next = await fetchNext();
+  if (!next || !current || previewing || noticeActive) return;
+  setPreview(next);
+
+  if (visMode === 'popup') {
+    // showFor hides it and puts the current song back
+    showFor(showSeconds);
+    return;
+  }
+  clearTimeout(nextTimer);
+  nextTimer = setTimeout(() => {
+    if (previewing && previewSong === next) {
+      swap(() => endPreview(true));
+    }
+  }, showSeconds * 1000);
+}
+
+async function startPreview() {
+  const next = await fetchNext();
   // Nothing queued: nothing to announce
   if (!next || !current || noticeActive) return;
+  setPreview(next);
+  // Stays up until the song changes (render takes over); this is
+  // only a safety net in case the song never changes
+  showFor(endLead + showSeconds);
+}
 
+// Put "PLAYING NEXT" and the next song on screen
+function setPreview(next) {
+  clearTimeout(nextTimer);
   previewing = true;
   previewSong = next;
   swap(() => {
@@ -873,9 +922,6 @@ async function startPreview() {
     renderInfo(next);
     replayIntro();
   });
-  // Stays up until the song changes (render takes over); this is
-  // only a safety net in case the song never changes
-  showFor(endLead + showSeconds);
 }
 
 // Go back to the normal "now playing" state.
