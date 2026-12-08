@@ -8,7 +8,9 @@ Muestra en tu stream la canción que está sonando en el **Media Request** de St
 
 Hecho por [t1mk1ll3r4ll](https://twitch.tv/t1mk1ll3r4ll).
 
-☕ El widget es gratis. Si te sirve y quieres apoyarme, puedes invitarme un café en **[Ko-fi](https://ko-fi.com/t1mk1ll3r4ll)**.
+☕ El widget es gratis. Si te sirve y quieres apoyarme, puedes invitarme un café en Ko-fi:
+
+<a href="https://ko-fi.com/t1mk1ll3r4ll"><img src="images/kofi.png" alt="Invítame un café en Ko-fi" width="220"></a>
 
 ## Antes de empezar
 
@@ -179,7 +181,9 @@ Shows the song playing in your StreamElements **Media Request** on stream: cover
 
 Made by [t1mk1ll3r4ll](https://twitch.tv/t1mk1ll3r4ll).
 
-☕ The widget is free. If it helps you and you'd like to support me, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/t1mk1ll3r4ll)**.
+☕ The widget is free. If it helps you and you'd like to support me, you can buy me a coffee on Ko-fi:
+
+<a href="https://ko-fi.com/t1mk1ll3r4ll"><img src="images/kofi.png" alt="Buy me a coffee on Ko-fi" width="220"></a>
 
 ## Before you start
 
