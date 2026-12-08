@@ -8,6 +8,8 @@ Muestra en tu stream la canción que está sonando en el **Media Request** de St
 
 Hecho por [t1mk1ll3r4ll](https://twitch.tv/t1mk1ll3r4ll).
 
+☕ El widget es gratis. Si te sirve y quieres apoyarme, puedes invitarme un café en **[Ko-fi](https://ko-fi.com/t1mk1ll3r4ll)**.
+
 ## Antes de empezar
 
 - **Funciona solo con StreamElements.** Lee la información del Media Request de StreamElements, así que no sirve en Streamlabs ni en otras plataformas.
@@ -176,6 +178,8 @@ Las portadas de álbumes que aparecen en las imágenes de ejemplo pertenecen a s
 Shows the song playing in your StreamElements **Media Request** on stream: cover art, title, artist, who requested it, the next song and a progress bar with time. It has 15 styles and animated notices, and it responds to chat commands.
 
 Made by [t1mk1ll3r4ll](https://twitch.tv/t1mk1ll3r4ll).
+
+☕ The widget is free. If it helps you and you'd like to support me, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/t1mk1ll3r4ll)**.
 
 ## Before you start
 
