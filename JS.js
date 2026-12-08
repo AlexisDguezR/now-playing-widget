@@ -1,3 +1,7 @@
+/* Now Playing widget by t1mk1ll3r4ll
+   https://github.com/AlexisDguezR/now-playing-widget
+   MIT License */
+
 let channelId, splitTitle, showRequester, timeFormat;
 let marqueeMode = 'auto';
 let marqueeSpeed = 40;
