@@ -100,6 +100,33 @@ Lo que se salga de la caja del widget en el editor de StreamElements no se ve. S
 - **Textos largos.** Si el título no cabe, se desplaza solo (marquee). También se puede cortar con "…".
 - **Todo se traduce.** Puedes cambiar "NOW PLAYING", "Requested by", "Up next", los textos de los avisos y los comandos.
 
+## Comandos del chat
+
+Los comandos se configuran en el grupo **Chat commands** del panel. Cada campo acepta **varios alias separados por comas**: así puedes usar comandos en tu idioma o los mismos alias que ya tienes en StreamElements. No importan las mayúsculas ni los espacios.
+
+| Comando | Por defecto | Quién | Qué hace | Ejemplo con alias |
+|---|---|---|---|---|
+| Now playing | `!nowplaying, !np` | Todos o solo mods (configurable), con cooldown para viewers | Hace aparecer el widget si está escondido (modo *pop up*) | `!nowplaying, !np, !cancion, !ahora` |
+| Skip | `!skip` | Mods y tú | Ayuda a detectar que la canción se saltó, para el aviso **Skipped** | `!skip, !saltar, !siguiente` |
+| Volume | `!volume, !vol` | Mods y tú | Muestra el aviso **Volume** con el número (0 a 100) | `!volume, !vol, !volumen` |
+
+Estos comandos no reemplazan a los de StreamElements: `!sr`, `!skip` y `!volume` los sigue manejando el Media Request. El widget solo los "escucha" en el chat para mostrar los avisos.
+
+## Canciones pedidas (`!sr`) y playlist de respaldo
+
+StreamElements manda menos información de las canciones de la **playlist de respaldo** (backup playlist) que de las que pide el chat con `!sr`:
+
+| | Pedidas con `!sr` | Playlist de respaldo |
+|---|---|---|
+| Título, artista y portada | Sí | Sí |
+| "Requested by" | Sí | No (no tienen quién las pidió) |
+| Duración, barra y tiempo | Sí | Solo si el widget encuentra la canción en iTunes |
+| Aparecen como "Up next" | Sí | No: no están en la cola pública |
+| "PLAYING NEXT" antes de que termine la canción | Sí, si la siguiente canción es una pedida con `!sr` | No |
+| Aviso "Added to queue" | Sí | No |
+
+El "PLAYING NEXT" y la aparición a la mitad de la canción también necesitan saber la duración de la canción que está sonando.
+
 ## Ajustes
 
 El panel de la izquierda está ordenado así:
@@ -240,6 +267,33 @@ Anything outside the widget's box in the StreamElements editor is cut off. If th
   - the **content change**: Fade, Slide, or leave and come back in. The card grows or shrinks smoothly when its size changes.
 - **Long text.** Titles that don't fit scroll on their own (marquee), or can be cut with "…".
 - **Fully translatable.** You can change "NOW PLAYING", "Requested by", "Up next", the notice texts and the commands.
+
+## Chat commands
+
+Commands are set in the **Chat commands** group of the panel. Each field takes **several aliases separated by commas**, so you can use commands in your language or the same aliases you already have in StreamElements. Case and spaces don't matter.
+
+| Command | Default | Who | What it does | Example with aliases |
+|---|---|---|---|---|
+| Now playing | `!nowplaying, !np` | Everyone or mods only (configurable), with a cooldown for viewers | Brings the widget up when it's hidden (pop-up mode) | `!nowplaying, !np, !song, !current` |
+| Skip | `!skip` | Mods and you | Helps detect that the song was skipped, for the **Skipped** notice | `!skip, !next` |
+| Volume | `!volume, !vol` | Mods and you | Shows the **Volume** notice with the number (0 to 100) | `!volume, !vol, !v` |
+
+These commands don't replace StreamElements' own: `!sr`, `!skip` and `!volume` are still handled by Media Request. The widget only "listens" for them in chat to show the notices.
+
+## Requested songs (`!sr`) and the backup playlist
+
+StreamElements sends less info for **backup playlist** songs than for songs chat requests with `!sr`:
+
+| | Requested with `!sr` | Backup playlist |
+|---|---|---|
+| Title, artist and art | Yes | Yes |
+| "Requested by" | Yes | No (nobody requested them) |
+| Duration, bar and time | Yes | Only if the widget finds the song on iTunes |
+| Show up as "Up next" | Yes | No: they aren't in the public queue |
+| "PLAYING NEXT" before the song ends | Yes, if the next song was requested with `!sr` | No |
+| "Added to queue" notice | Yes | No |
+
+"PLAYING NEXT" and the halfway pop-up also need to know the length of the song that's playing.
 
 ## Settings
 
