@@ -18,7 +18,7 @@ Hecho por [t1mk1ll3r4ll](https://twitch.tv/t1mk1ll3r4ll).
 
 ### Opción A: con el link para instalar
 
-1. Abre **[este link](https://overlays.batary.dev/share/cmxe3cu570001l606n69phvks)**.
+1. Abre **[este link](https://overlays.batary.dev/share/cmxe42no60001lc06o8uuq4l0)**.
 2. Haz clic en **Sign in with StreamElements** e inicia sesión con tu cuenta. Hay que iniciar sesión desde esa página para que el overlay se agregue a tu cuenta.
 3. Se agrega el overlay **"Now playing v1.0 w/Media Request"**, que ya trae los dos widgets: Now Playing y Media Request. Si prefieres usar tu propio overlay, copia el widget "Now Playing" a ese overlay.
 4. Configúralo desde el panel de la izquierda (ver [Ajustes](#ajustes)).
@@ -187,7 +187,7 @@ Made by [t1mk1ll3r4ll](https://twitch.tv/t1mk1ll3r4ll).
 
 ### Option A: install link
 
-1. Open **[this link](https://overlays.batary.dev/share/cmxe3cu570001l606n69phvks)**.
+1. Open **[this link](https://overlays.batary.dev/share/cmxe42no60001lc06o8uuq4l0)**.
 2. Click **Sign in with StreamElements** and sign in with your account. You need to sign in on that page so the overlay is added to your account.
 3. You get the **"Now playing v1.0 w/Media Request"** overlay, which already has both widgets: Now Playing and Media Request. If you'd rather use your own overlay, copy the "Now Playing" widget into it.
 4. Set it up from the left panel (see [Settings](#settings)).
